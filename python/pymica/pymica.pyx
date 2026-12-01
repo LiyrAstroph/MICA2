@@ -60,7 +60,7 @@ cdef class basis:
 
     return
 
-  def __cdealloc__(self):
+  def __dealloc__(self):
     return  
   
   def _set_default_parset(self):
@@ -526,7 +526,7 @@ cdef class gmodel(basis):
 
     return
   
-  def __cdealloc__(self):
+  def __dealloc__(self):
     PyMem_Free(self.logz_line)
     return
   
@@ -741,7 +741,7 @@ cdef class pmap(basis):
   def __cinit__(self):
     return 
   
-  def __cdealloc__(self):
+  def __dealloc__(self):
     PyMem_Free(self.logz_line)
     return
   
@@ -950,7 +950,7 @@ cdef class vmap(basis):
 
     return
   
-  def __cdealloc__(self):
+  def __dealloc__(self):
     PyMem_Free(self.logz_line)
     return
   
@@ -1183,7 +1183,7 @@ cdef class mmap(basis):
 
     return
   
-  def __cdealloc__(self):
+  def __dealloc__(self):
     PyMem_Free(self.logz_line)
     return
   
@@ -1421,7 +1421,7 @@ cdef class nmap(basis):
 
     return
   
-  def __cdealloc__(self):
+  def __dealloc__(self):
     return
   
 

@@ -67,8 +67,23 @@ def configure_lapack():
 
   return lapackconf
 
+def configure_openblas():
+  """
+  get configuration of openblas
+  """
+  for name in ('openblas', 'openblas64'):   
+    if pkgconfig.exists(name):
+      return pkgconfig.parse(name)
+
+  from ctypes.util import find_library
+  if find_library('openblas'):
+    return {'include_dirs': [], 'library_dirs': [], 'libraries': ['openblas']}
+
+  raise SystemError("Not found OpenBLAS installed. Install libopenblas-dev (or OpenBLAS).")
+
 mpiconf = configure_mpi()
 gslconf = configure_gsl()
+openblasconf = configure_openblas()
 
 #======================================================================
 #in MacOS, sometimes hwloc library is not found, specify the path here
@@ -93,13 +108,13 @@ elif os.name == 'posix':  # UNIX, assumming GCC compiler
     compiler_args = ['-DIntelMKL',]
   else:
     lapackconf = configure_lapack()
-    include_dirs += lapackconf['include_dirs']
-    library_dirs += lapackconf['library_dirs']
-    libraries = ['m', 'c', 'gsl', 'gslcblas', 'lapack', 'lapacke']
+    include_dirs += lapackconf['include_dirs'] + openblasconf['include_dirs']
+    library_dirs += lapackconf['library_dirs'] + openblasconf['library_dirs']
+    libraries = ['m', 'c', 'openblas', 'gsl', 'lapack', 'lapacke']
     compiler_args = []
   
   libraries += mpiconf['libraries'] + hwlocconf['libraries']
-  compiler_args += ['-O3', '-ffast-math', '-fcommon', '-std=c11'] 
+  compiler_args += ['-O3', '-march=native', '-mtune=native', '-ffast-math', '-fcommon', '-std=c11'] 
   link_args = []
 
 src = [os.path.join(basedir, "python", "pymica", "pymica.pyx")] + glob(os.path.join(basedir, "src", "*.c")) \

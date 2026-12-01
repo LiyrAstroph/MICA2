@@ -18,9 +18,11 @@ Third-party package dependence
     There is another popular MPI library `OpenMPI <https://www.open-mpi.org/>`_. If one sticks to OpenMPI, make sure to use the same 
     MPI library between compiling and running MICA.
 
-  * **GSL** --- the GNU Scientific Library, downloaded at http://www.gnu.org/software/gs
+  * **GSL** --- the GNU Scientific Library, downloaded at http://www.gnu.org/software/gsl
 
   * **LAPACKE** --- the C-interface of LAPACK, downloaded at http://www.netlib.org/lapack/
+
+  * **OpenBLAS** --- the optimized BLAS library, downloaded at https://www.openblas.net/
 
   * **CMake** ---- the compilation tool, downloaded at https://cmake.org/download/
 
@@ -31,7 +33,7 @@ Note that one does not need to compile the above packages from the source code. 
 
   .. code-block:: bash 
 
-    dnf install mpich mpich-devel hwloc hwloc-devel gsl gsl-devel lapack lapack-dvel
+    dnf install mpich mpich-devel hwloc hwloc-devel gsl gsl-devel lapack lapack-dvel openblas-devel
 
   In this case, the libraries usually are installed in standard environment path. Otherwise, any of the above 
   libraries is not installed in standard locations in your system, the compiling configurations below may need slight adjustments.
@@ -40,7 +42,7 @@ Note that one does not need to compile the above packages from the source code. 
 
   .. code-block:: bash 
 
-    brew install mpich hwloc gsl lapack
+    brew install mpich hwloc gsl lapack openblas
 
   To make lapack and hwloc findable by pkgconfig, export the paths of ``lapack.pc`` and ``hwloc.pc`` to the 
   environment  ``PKG_CONFIG_PATH``. For example, if lapack is installed at ``/opt/homebrew/opt/lapack`` and 

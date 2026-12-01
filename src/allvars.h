@@ -18,7 +18,7 @@
   #include <mkl_cblas.h>
   #include <mkl_lapacke.h>
 #else 
-  #include <gsl/gsl_cblas.h>
+  #include <cblas.h> 
   #include <lapacke.h>
 #endif
 

@@ -27,7 +27,7 @@
 #define PI            (3.14159265358979323846)
 #define MICA_MAX_STR_LENGTH  (256)
 #define YEAR_DAY      (365.25)
-#define EPS           (1.0e-5)
+#define EPS           (1.0e-7)
 
 /* nmap: null line data */
 enum model_type {gmodel=0, pmap, vmap, mmap, nmap};

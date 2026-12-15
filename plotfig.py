@@ -1072,7 +1072,7 @@ def plot_results_all(args, param, doshow=True, tf_lag_range=None, hist_lag_range
                  doshow=doshow, tf_lag_range=args.tf_lag_range, 
                  hist_lag_range=args.hist_lag_range, hist_bins=args.hist_bins, 
                  show_pmax=args.show_pmax, show_gap=show_gap,
-                 time_shift=args.time_shift)
+                 time_shift=args.time_shift, labels=args.labels)
 
 def _param_parser(fname):
   """
@@ -1099,6 +1099,7 @@ if __name__ == "__main__":
   parser.add_argument('--show_gap', action='store_true', default=False, help="whether show seasonal gaps, e.g., --show_gap")
   parser.add_argument('--show_pmax', action='store_true', default=False, help="whether show the results of the maximum posterior point, e.g., --show_pmax")
   parser.add_argument('--time_shift', type=float, default=0.0, help="time shift applied to all light curves, e.g., --time_shift 5000.0")
+  parser.add_argument('--labels', type=list, nargs='+', default=None, help="labels for light curves shown on the figure, e.g., --labels=['U','B']")
   args = parser.parse_args()
 
   if args.param == None:

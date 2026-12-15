@@ -221,6 +221,10 @@ cdef class basis:
     else:
       flag_gap = False
     
+    # labels is a string list
+    if isinstance(labels[0], str):
+      labels=[labels]
+    
     typetf = None
     for i in range(self.parset.num_gaussian_low, self.parset.num_gaussian_upper+1, 1):
       if self.parset.model != 3:

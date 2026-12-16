@@ -473,9 +473,9 @@ Output
     posterior sample for parameters. The postfix "_xx" means the number of components. 
     The order of parameters in posterior sample file is arranged as: 
 
-    (systematic error of continuum, sigmad, taud) * number of datasets
+    (systematic error of drvlc, sigmad, taud) * number of datasets
 
-    (systematic error of line, (component amplitude, centroid, sigma) * number of components * number of line datasets) * number of datasets
+    (systematic error of resplc, (component amplitude, centroid, sigma) * number of components * number of resplc datasets) * number of datasets
 
     sigmad, taud, component amplitude and sigma are in logarithm scale; systematic errors (x) are dimensionless, 
     defined as  x = log(1+err/err_data), where err is the real systematic error and err_data is the mean measurement error of the data.
@@ -489,7 +489,7 @@ Output
     decomposed light curves for each component, with the same format as the input data. **yy** (a number) indicates which component.
     Note that the continuum light curve is not decomposed and only line light curves are decomposed. 
 
-  * **para_names_line.txt_xx**
+  * **para_names.txt_xx**
     
     parameters and their priors.
 

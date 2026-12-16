@@ -394,7 +394,7 @@ void print_para_names_line()
 
   FILE *fp;
 
-  sprintf(fname, "%s/data/%s_%d", parset.file_dir, "para_names_line.txt", num_gaussian);
+  sprintf(fname, "%s/data/%s_%d", parset.file_dir, "para_names.txt", num_gaussian);
   fp = fopen(fname, "w");
   if(fp == NULL)
   {
@@ -408,7 +408,7 @@ void print_para_names_line()
   for(j=0; j<num_params_var; j+=3)
   {
     i++;
-    fprintf(fp, "%2d %-25s LOGUNI %10.6f %10.6f %4d %15.6e\n", i, "sys_err_con", par_range_model[i][0], par_range_model[i][1], 
+    fprintf(fp, "%2d %-25s LOGUNI %10.6f %10.6f %4d %15.6e\n", i, "sys_err_drvlc", par_range_model[i][0], par_range_model[i][1], 
             par_fix[i], par_fix_val[i]);
 
     i++;
@@ -423,7 +423,7 @@ void print_para_names_line()
   for(j = 0; j < num_params_line; j+= (1+3*num_gaussian))
   {
     i++;
-    fprintf(fp, "%2d %-25s LOGUNI %10.6f %10.6f %4d %15.6e\n", i, "sys_err_line", par_range_model[i][0], par_range_model[i][1], 
+    fprintf(fp, "%2d %-25s LOGUNI %10.6f %10.6f %4d %15.6e\n", i, "sys_err_resplc", par_range_model[i][0], par_range_model[i][1], 
             par_fix[i], par_fix_val[i]);
 
     for(k=0; k<num_gaussian; k++)

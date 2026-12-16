@@ -233,8 +233,8 @@ A typical parameter file looks like::
   NumCompUpp                2                # upper limit of number of Gaussians/tophats
                                              # default: 1, 1
 
-  FlagConSysErr             0                # 0, not include systematic error of continuum; 1, include
-  FlagLineSysErr            1                # 0, not include systematic error of line; 1, include
+  FlagDrvLCSysErr           0                # 0, not include systematic error of driving light curve; 1, include
+  FlagRespLCSysErr          0                # 0, not include systematic error of response light curve; 1, include
                                              # defaul: 0, 0
   
   NumPointRec              200               # number of points in reconstruction for each light curve

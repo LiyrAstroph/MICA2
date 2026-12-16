@@ -178,8 +178,8 @@ cdef class basis:
       fp.write("{:30}{}\n".format("FlagNegativeResp", self.parset.flag_negative_resp))
       fp.write("{:30}{}\n".format("NumCompLow", self.parset.num_gaussian_low))
       fp.write("{:30}{}\n".format("NumCompUpp", self.parset.num_gaussian_upper))
-      fp.write("{:30}{}\n".format("FlagConSysErr", self.parset.flag_con_sys_err))
-      fp.write("{:30}{}\n".format("FlagLineSysErr", self.parset.flag_line_sys_err))
+      fp.write("{:30}{}\n".format("FlagDrvLCSysErr", self.parset.flag_con_sys_err))
+      fp.write("{:30}{}\n".format("FlagRespLCSysErr", self.parset.flag_line_sys_err))
       fp.write("{:30}{}\n".format("NumPointRec", self.parset.nd_rec))
       fp.write("{:30}{}\n".format("TimeRecLowExt", self.parset.trec_low_ext))
       fp.write("{:30}{}\n".format("TimeRecUppExt", self.parset.trec_upp_ext))
@@ -222,7 +222,7 @@ cdef class basis:
       flag_gap = False
     
     # labels is a string list
-    if isinstance(labels[0], str):
+    if labels is not None and isinstance(labels[0], str):
       labels=[labels]
     
     typetf = None
@@ -367,7 +367,7 @@ cdef class basis:
                   type_tf='gaussian', max_num_saves=2000,
                   flag_trend=0, flag_lag_posivity=False,
                   flag_negative_resp=False,
-                  flag_con_sys_err=False, flag_line_sys_err=False,
+                  flag_drvlc_sys_err=False, flag_resplc_sys_err=False,
                   nd_rec=200, trec_ext=[0, 0],
                   # follows cdnest parameters
                   num_particles=1, thread_steps_factor=1, 
@@ -431,22 +431,22 @@ cdef class basis:
       self.parset.flag_negative_resp = 1
     else:
       raise ValueError("flag_negative_resp is unrecognized!")
-
+    
     # continuum systematic error
-    if flag_con_sys_err == False:
+    if flag_drvlc_sys_err == False:
       self.parset.flag_con_sys_err = 0
-    elif flag_con_sys_err == True:
+    elif flag_drvlc_sys_err == True:
       self.parset.flag_con_sys_err = 1
     else:
-      raise ValueError("flag_lag_con_sys_err is unrecognized!")
+      raise ValueError("flag_drvlc_sys_err is unrecognized!")
     
     # line systematic error
-    if flag_line_sys_err == False:
+    if flag_resplc_sys_err == False:
       self.parset.flag_line_sys_err = 0
-    elif flag_line_sys_err == True:
+    elif flag_resplc_sys_err == True:
       self.parset.flag_line_sys_err = 1
     else:
-      raise ValueError("flag_lag_line_sys_err is unrecognized!")
+      raise ValueError("flag_resplc_sys_err is unrecognized!")
     
     self.parset.nd_rec = nd_rec 
     self.parset.trec_low_ext = trec_ext[0]
@@ -542,7 +542,7 @@ cdef class gmodel(basis):
                   flag_negative_resp = False,
                   lag_limit=[0, 100], number_component=[1, 1],
                   width_limit=None,
-                  flag_con_sys_err=False, flag_line_sys_err=False,
+                  flag_drvlc_sys_err=False, flag_resplc_sys_err=False,
                   nd_rec=200, trec_ext=[0, 0],
                   type_lag_prior=0, lag_prior=None,
                   width_prior=None, flag_gap=False, gap_prior=None,
@@ -557,7 +557,7 @@ cdef class gmodel(basis):
     
     basis.setup(self, data_file, data, type_tf, max_num_saves, flag_trend, flag_lag_posivity, \
                       flag_negative_resp, \
-                      flag_con_sys_err, flag_line_sys_err, nd_rec, trec_ext,
+                      flag_drvlc_sys_err, flag_resplc_sys_err, nd_rec, trec_ext,
                       # follows cdnest parameters
                       num_particles = num_particles,
                       thread_steps_factor = thread_steps_factor, 
@@ -752,7 +752,7 @@ cdef class pmap(basis):
   def setup(self, data_file=None, data=None,
                   type_tf='gaussian', max_num_saves=2000,
                   flag_trend=0, flag_lag_posivity=False,
-                  flag_con_sys_err=False, flag_line_sys_err=False,
+                  flag_drvlc_sys_err=False, flag_resplc_sys_err=False,
                   nd_rec=200, trec_ext=[0, 0],
                   lag_prior=None, ratio_prior=None,
                   width_limit=None,
@@ -765,7 +765,7 @@ cdef class pmap(basis):
 
     basis.setup(self, data_file, data, type_tf, max_num_saves, flag_trend, flag_lag_posivity, \
                       False, \
-                      flag_con_sys_err, flag_line_sys_err, nd_rec, trec_ext,
+                      flag_drvlc_sys_err, flag_resplc_sys_err, nd_rec, trec_ext,
                       # follows cdnest parameters
                       num_particles = num_particles,
                       thread_steps_factor = thread_steps_factor, 
@@ -965,7 +965,7 @@ cdef class vmap(basis):
                   flag_trend=0, flag_lag_posivity=False,
                   lag_limit=[0, 100], number_component=[1, 1],
                   width_limit=None,
-                  flag_con_sys_err=False, flag_line_sys_err=False,
+                  flag_drvlc_sys_err=False, flag_resplc_sys_err=False,
                   nd_rec=200, trec_ext=[0, 0],
                   type_lag_prior=0, lag_prior=None,
                   width_prior=None, flag_gap=None, gap_prior=None,
@@ -980,7 +980,7 @@ cdef class vmap(basis):
     
     basis.setup(self, data_file, data, type_tf, max_num_saves, flag_trend, flag_lag_posivity, \
                       False, \
-                      flag_con_sys_err, flag_line_sys_err, nd_rec, trec_ext,
+                      flag_drvlc_sys_err, flag_resplc_sys_err, nd_rec, trec_ext,
                       # follows cdnest parameters
                       num_particles = num_particles,
                       thread_steps_factor = thread_steps_factor, 
@@ -1199,7 +1199,7 @@ cdef class mmap(basis):
                   flag_negative_resp = False,
                   lag_limit=[0, 100], number_component=[2, 2],
                   width_limit=None,
-                  flag_con_sys_err=False, flag_line_sys_err=False,
+                  flag_drvlc_sys_err=False, flag_resplc_sys_err=False,
                   nd_rec=200, trec_ext=[0, 0],
                   type_lag_prior=0, lag_prior=None,
                   width_prior=None, flag_gap=False, gap_prior=None,
@@ -1214,7 +1214,7 @@ cdef class mmap(basis):
     
     basis.setup(self, data_file, data, type_tf, max_num_saves, flag_trend, flag_lag_posivity, \
                       flag_negative_resp, \
-                      flag_con_sys_err, flag_line_sys_err, nd_rec, trec_ext,
+                      flag_drvlc_sys_err, flag_resplc_sys_err, nd_rec, trec_ext,
                       # follows cdnest parameters
                       num_particles = num_particles,
                       thread_steps_factor = thread_steps_factor, 
@@ -1432,7 +1432,7 @@ cdef class nmap(basis):
   def setup(self, data_file=None, data=None,
                   flag_trend=0,
                   max_num_saves=2000, 
-                  flag_con_sys_err=False, 
+                  flag_drvlc_sys_err=False, 
                   nd_rec=200, trec_ext=[0, 0],
                   flag_uniform_var_params=False,
                   # follows cdnest parameters
@@ -1447,7 +1447,7 @@ cdef class nmap(basis):
     basis.setup(self, data_file=data_file, data=data,   \
                       max_num_saves=max_num_saves,      \
                       flag_trend = 0,                   \
-                      flag_con_sys_err=flag_con_sys_err,\
+                      flag_drvlc_sys_err=flag_drvlc_sys_err,\
                       nd_rec=nd_rec, trec_ext=trec_ext,
                       # follows cdnest parameters
                       num_particles = num_particles,

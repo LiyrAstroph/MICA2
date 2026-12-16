@@ -134,12 +134,12 @@ int read_parset()
     pardict[nt].isset = 0;
     pardict[nt++].id = INT;
 
-    strcpy(pardict[nt].tag, "FlagConSysErr");
+    strcpy(pardict[nt].tag, "FlagDrvLCSysErr");
     pardict[nt].addr = &parset.flag_con_sys_err;
     pardict[nt].isset = 0;
     pardict[nt++].id = INT;
 
-    strcpy(pardict[nt].tag, "FlagLineSysErr");
+    strcpy(pardict[nt].tag, "FlagRespLCSysErr");
     pardict[nt].addr = &parset.flag_line_sys_err;
     pardict[nt].isset = 0;
     pardict[nt++].id = INT;

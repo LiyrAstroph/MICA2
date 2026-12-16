@@ -38,7 +38,7 @@ data_input = comm.bcast(data_input, root=0)
 model = pymica.vmap()
 
 # use Gaussians
-model.setup(data=data_input, type_tf='gaussian', lag_limit=[-2, 5], number_component=[1, 1], max_num_saves=5000)
+model.setup(data=data_input, type_tf='gaussian', lag_limit=[-2, 5], number_component=[1, 1], max_num_saves=500)
 # gaussian:    type_tf = "gaussian"
 # tophat:      type_tf = "tophat"
 # exponential: type_tf = "exp"

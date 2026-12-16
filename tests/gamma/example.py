@@ -66,7 +66,7 @@ model.setup(data=data_input, type_tf='gamma', lag_limit=[10, 200], number_compon
 #            flag_trend=0, flag_lag_posivity=False,
 #            lag_limit=[0, 100], number_component=[1, 1],
 #            width_limit=[0.1, 100],
-#            flag_con_sys_err=False, flag_line_sys_err=False,
+#            flag_drvlc_sys_err=False, flag_resplc_sys_err=False,
 #            type_lag_prior=0, lag_prior=[[0, 50]],
 #            num_particles=1, thread_steps_factor=1, 
 #            new_level_interval_factor=1, save_interval_factor=1,

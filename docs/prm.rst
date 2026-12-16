@@ -98,7 +98,7 @@ For python version, ``mica`` provide a module ``pmap`` callable as follows.
   #the full arguments are 
   #model.setup(data=data_input, type_tf='gaussian', max_num_saves=2000, \
   #            lag_prior=[[-5, 5],[0, 50]], ratio_prior=[[0.05, 0.5]],\ 
-  #            flag_con_sys_err=False, flag_line_sys_err=False, \
+  #            flag_drvlc_sys_err=False, flag_resplc_sys_err=False, \
   #            width_limit=[0.01, 100])
   
   #run mica

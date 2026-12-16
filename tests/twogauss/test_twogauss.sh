@@ -25,4 +25,4 @@ mpiexec -n 6 ./mica2 param/param_twogauss
 
 # copy plotfig.py and plot results
 cp ../../plotfig.py .
-python plotfig.py --param param/param_twogauss --resp_input resp_input.txt
+python plotfig.py --param param/param_twogauss --resp_input resp_input.txt --show_pmax

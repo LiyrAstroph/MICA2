@@ -57,7 +57,7 @@ model.setup(data=data_input, type_tf='gaussian', lag_limit=[0, 80], number_compo
 #            flag_negative_resp=False,
 #            lag_limit=[0, 100], number_component=[1, 1],
 #            width_limit=[0.1, 100],
-#            flag_con_sys_err=False, flag_line_sys_err=False,
+#            flag_drvlc_sys_err=False, flag_resplc_sys_err=False,
 #            type_lag_prior=0, lag_prior=[[0, 50]],
 #            num_particles=1, thread_steps_factor=1, 
 #            new_level_interval_factor=1, save_interval_factor=1,

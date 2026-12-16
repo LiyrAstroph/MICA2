@@ -7,6 +7,10 @@
 FileDir                   ./
 DataFile                  data/sim_data.txt
 
+TypeModel                 0                # 0: general model
+                                           # 1: pmap, photometric RM
+                                           # 2: dmap, disk RM
+
 TypeTF                    1                # 0: Gaussian
                                            # 1: Top-hat
 
@@ -31,8 +35,8 @@ LagLimitUpp               100.0              # upper limit of the range of time 
 NumCompLow                1                # lower limit of number of Gaussians/tophats
 NumCompUpp                2                # upper limit of number of Gaussians/tophats
 
-FlagConSysErr             0                # 0, not include systematic error of continuum; 1, include
-FlagLineSysErr            0                # 0, not include systematic error of line; 1, include
+FlagDrvLCSysErr           0                # 0, not include systematic error of driving light curve; 1, include
+FlagRespLCSysErr          0                # 0, not include systematic error of response light curve; 1, include
 
 TypeLagPrior              0                # type of lag prior for each Gaussians/tophats.
                                            # 0,  limit0 < lag0 < lag1 < lag2 <... < limit1

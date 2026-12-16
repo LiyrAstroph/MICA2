@@ -86,7 +86,7 @@ Edit a Python script named, e.g., example.py, as the following.
   #            flag_uniform_var_params=False, flag_uniform_tranfuns=False,
   #            flag_trend=0, flag_lag_posivity=False,
   #            lag_limit=[0, 100], number_component=[1, 1],
-  #            flag_con_sys_err=False, flag_line_sys_err=False,
+  #            flag_drvlc_sys_err=False, flag_resplc_sys_err=False,
   #            type_lag_prior=0)
   
   #run mica

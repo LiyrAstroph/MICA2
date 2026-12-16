@@ -52,8 +52,8 @@ In the exectuable binary version, the typical parameter file looks like::
   NumCompLow                    2 
   NumCompUpp                    2 
 
-  FlagConSysErr                 0
-  FlagLineSysErr                0
+  FlagDrvLCSysErr               0
+  FlagRespLCSysErr              0
 
   StrLagPrior                   [0.000000:10.000000:10.000000:50.000000]  # prior range of lags of each components
   StrRatioPrior                 [1.0e-3:0.5]                              # response ratio prior of line component

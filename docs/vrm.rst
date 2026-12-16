@@ -56,8 +56,8 @@ For the exectuable binary version, the typical parameter file looks like::
   NumCompLow                    1 
   NumCompUpp                    1 
 
-  FlagConSysErr                 0
-  FlagLineSysErr                0
+  FlagDrvLCSysErr               0
+  FlagRespLCSysErr              0
 
   TypeLagPrior                  0                # type of lag prior for each Gaussians/tophats.
                                                  # 0,  limit0 < lag0 < lag1 < lag2 <... < limit1

@@ -32,6 +32,7 @@ Documentation
    vrm.rst
    gap.rst
    python.rst
+   api.rst
    para_prior.rst
    negresp.rst
    format.rst

@@ -82,7 +82,7 @@ The full arguments for setup function looks like
               max_num_levels=0)
 
 The meaning of these arguements are the same as in the binary version (see :ref:`getting_started`). 
-Most of the arguments are optional and are not must be specified.
+Most of the arguments are optional and are not must be specified. See :ref:`api` for details explanations of each argument.
 
 After the above initialization, execuate the following steps 
 

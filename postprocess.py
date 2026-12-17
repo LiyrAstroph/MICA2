@@ -302,13 +302,13 @@ def get_posterior_sample(num_comp=1, fdir=None):
   if fdir is not None:
     sample = np.atleast_2d(np.loadtxt(os.path.join(fdir, "data/posterior_sample1d.txt_%d"%num_comp)))
     try:
-      names = np.loadtxt(os.path.join(fdir, "data/para_names_line.txt_%d"%num_comp), dtype=str, usecols=1)
+      names = np.loadtxt(os.path.join(fdir, "data/para_names.txt_%d"%num_comp), dtype=str, usecols=1)
     except:
       names = None
   else:
     sample = np.atleast_1d(np.loadtxt("./data/posterior_sample1d.txt_%d"%num_comp))
     try:
-      names = np.loadtxt(os.path.join("./data/para_names_line.txt_%d"%num_comp), dtype=str, usecols=1)
+      names = np.loadtxt(os.path.join("./data/para_names.txt_%d"%num_comp), dtype=str, usecols=1)
     except:
       names = None
   
